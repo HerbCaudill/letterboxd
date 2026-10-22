@@ -6,8 +6,8 @@ export const getLinesFromFile = (relativePath: string) => {
   const fileStream = fs.createReadStream(filePath, { encoding: 'utf8' })
   const lines: string[] = []
   let lastLineOfChunk = ''
-  fileStream.on('data', (chunk: string) => {
-    const chunkLines = chunk.split('\n')
+  fileStream.on('data', chunk => {
+    const chunkLines = chunk.toString().split('\n')
     chunkLines[0] = lastLineOfChunk + chunkLines[0]
     lastLineOfChunk = chunkLines.pop() || ''
     lines.push(...chunkLines.map(l => l.trim()))
